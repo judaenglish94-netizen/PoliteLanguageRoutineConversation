@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>USA Soccer Camp Prep — Lesson 2: Dormitory & Roommate Rules</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --space-dark: #050b14;
+      --space-blue: #0b192e;
+      --accent-blue: #0284c7;
+      --card-bg: rgba(13, 27, 42, 0.92);
+      --card-border: rgba(255, 255, 255, 0.85);
+      --text-main: #f8f9fa;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      min-height: 100vh;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Starfield Background Effect */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background:
+        radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 40px 70px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 160px 120px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 230px 190px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 300px 80px, #ffffff, rgba(0,0,0,0));
+      background-repeat: repeat;
+      background-size: 350px 350px;
+      opacity: 0.5;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Header with judalogo.png */
+    .brand-header {
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 4px;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+
+    .custom-logo {
+      max-width: 156px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 6px 15px rgba(0,0,0,0.7));
+      transition: transform 0.3s ease;
+      -webkit-mask-image: radial-gradient(ellipse at center, black 48%, transparent 74%);
+      mask-image: radial-gradient(ellipse at center, black 48%, transparent 74%);
+    }
+
+    .custom-logo:hover {
+      transform: scale(1.03);
+    }
+
+    /* Main Space Container */
+    .space-container {
+      width: 100%;
+      max-width: 860px;
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+      border: 3px solid var(--card-border);
+      position: relative;
+      z-index: 1;
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      height: 82vh;
+      min-height: 540px;
+    }
+
+    /* Custom Space Blue Scrollbar */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 8px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #0284c7;
+      border-radius: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #38bdf8;
+    }
+    .custom-scrollbar {
+      scrollbar-width: thin;
+      scrollbar-color: #0284c7 rgba(15, 23, 42, 0.6);
+    }
+
+    /* Drag & Drop Styles */
+    .draggable-word {
+      cursor: grab;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+    .draggable-word:active {
+      cursor: grabbing;
+      transform: scale(0.96);
+    }
+    .drop-zone {
+      min-height: 92px;
+      transition: all 0.2s ease;
+    }
+    .drop-zone.drag-over {
+      border-color: #38bdf8;
+      background-color: rgba(2, 132, 199, 0.25);
+      transform: scale(1.01);
+    }
+  </style>
+</head>
+<body class="select-none">
+
+  <!-- Centered Logo Header -->
+  <header class="brand-header">
+    <img src="judalogo.png" alt="JM Logo" class="custom-logo" onerror="this.onerror=null; this.src='https://via.placeholder.com/160x160?text=JM+LOGO';">
+  </header>
+
+  <!-- Main Container -->
+  <main class="space-container">
+
+    <!-- Top Navigation Bar with Block-Divided Question Menu -->
+    <div id="top-nav-bar" class="hidden bg-slate-900/95 border-b border-slate-700 p-2 sm:px-4 flex flex-col gap-1.5 shrink-0">
+      <div class="flex items-center justify-between gap-2">
+        <button onclick="goToMenu()" class="bg-slate-800 hover:bg-slate-700 text-white border border-white/80 font-bold py-1 px-3 rounded-full text-xs transition flex items-center gap-1 shadow shrink-0">
+          ← Instructions
+        </button>
+        <span id="current-block-badge" class="text-[11px] font-extrabold uppercase tracking-wider text-sky-300 bg-sky-950/90 border border-sky-500/50 px-3 py-0.5 rounded-full">
+          Block 1 • Video & Dorm Vocabulary
+        </span>
+      </div>
+
+      <!-- Block-Divided Question Navigator (Q1–Q32) -->
+      <div id="question-nav-menu" class="flex items-center gap-2 overflow-x-auto custom-scrollbar pb-1 pt-0.5">
+        <!-- Generated Dynamically -->
+      </div>
+    </div>
+
+    <!-- Persistent Block 1 Video Player (Visible ONLY during Block 1: Q1–Q21) -->
+    <div id="block1-video-wrapper" class="hidden bg-slate-950/95 border-b border-sky-500/40 px-3 py-2 shrink-0">
+      <div class="flex items-center justify-between gap-2 mb-1.5">
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-300">
+            Block 1 Reference Video: Inside a D1 Athlete Dorm (ncaa.mp4)
+          </span>
+        </div>
+        <button onclick="toggleVideoCollapse()" id="toggle-video-btn" class="text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/50 px-2.5 py-0.5 rounded-full transition">
+          Hide Video
+        </button>
+      </div>
+      <div id="video-player-box" class="w-full max-w-md mx-auto rounded-xl overflow-hidden border border-slate-700 bg-black shadow-lg">
+        <video id="ncaa-video" src="ncaa.mp4" controls preload="metadata" class="w-full max-h-44 sm:max-h-48 object-contain bg-black">
+          Your browser does not support the HTML5 video tag. Make sure <code>ncaa.mp4</code> is in the repository root.
+        </video>
+      </div>
+    </div>
+
+    <!-- Scrollable Content Area -->
+    <div id="app-content" class="p-4 sm:p-6 overflow-y-auto custom-scrollbar flex-1 min-h-0">
+      <!-- Welcome / Questions / Summary rendered here -->
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center text-[11px] text-slate-400 mt-2.5 opacity-80 shrink-0 relative z-10">
+    <p>USA Soccer Camp Pre-Season Program • Lesson 2: Dormitory &amp; Roommate Rules</p>
+    <p class="text-[9px] text-slate-500 mt-0.5">Interactive Online Training Module</p>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // RAW QUESTION BANK (32 QUESTIONS ACROSS 3 BLOCKS)
+    // Block 1 (Q1–Q21): 20 Video MCQs + 1 Drag & Drop (There is/are/isn't/aren't)
+    // Block 2 (Q22): Polite Expressions Multi-Select + Scenario 3 Live Roleplay Card
+    // Block 3 (Q23–Q32): 10 Sentence Rewrite & Correction Inputs
+    // =========================================================================
+
+    const rawBlock1MCQs = [
+      {
+        block: 1,
+        type: 'mcq',
+        category: 'Block 1 • Video Comprehension (0:00–0:15)',
+        prompt: "What is the very first thing you see when walking into the athletes' apartment?",
+        options: [
+          "A parking spot with electric scooters so they don't have to walk to class after running 10 miles.",
+          "A giant trophy case displaying NCAA national championship medals.",
+          "A locker rack holding twenty soccer balls and training cones.",
+          "A reception desk where visitors must sign in before entering."
+        ],
+        correctIndex: 0,
+        explanation: "Right at the entrance [0:00:08], the athlete shows the scooter parking area and jokes that they are not walking to class after running 10 miles."
+      },
+      {
+        block: 1,
+        type: 'mcq',
+        category: 'Block 1 • Video Comprehension (0:10–0:25)',
+        prompt: "What does the athlete reveal when he opens the freezer and the refrigerator in their 'five-star kitchen'?",
+        options: [
+          "The freezer has nothing inside except reminders from Mom, while the fridge has kombucha and grapes.",
+          "Both the freezer and the fridge are completely packed with frozen steaks and meal-prep containers.",
+          "The refrigerator is unplugged and used to store extra soccer cleats.",
+          "The freezer is full of ice packs for post-game injuries, and the fridge only has bottled water."
+        ],
+        correctIndex: 0,
+        explanation: "In the kitchen [0:00:17–0:00:25], there is 'absolutely nothing in the freezer' (just reminders from Mom), and inside the fridge they have kombucha and grapes."
+      },
+      {
+        block: 1,
+        type: 'mcq',
+        category: 'Block 1 • Video Comprehension (0:22–0:30)',
+        prompt: "Which fruit does the athlete call 'the most underrated snack right here'?",
+        options: [
+          "Grapes",
+          "Bananas",
+          "Strawberries",
+          "Green apples"
+        ],
+        correctIndex: 0,
+        explanation: "While showing the inside of the fridge [0:00:25], he points out the grapes and calls them the 'most underrated snack right here'."
+      },
+      {
+        block: 1,
+        type: 'mcq',
+        category: 'Block 1 • Video Comprehension (0:30–0:44)',
+        prompt: "Which items are stored up top on the supplement shelf?",
+        options: [
+          "Red velvet collagen, Cafe Mocha protein powder, and unopened Berry lemonade BCAAs.",
+          "Vanilla whey protein, creatine monohydrate, and chocolate energy bars.",
+          "Multivitamin gummies, pre-workout shots, and peanut butter jars.",
+          "Electrolyte powder packets, fish oil capsules, and oatmeal."
+        ],
+        correctIndex: 0,
+        explanation: "On the supplement shelf [0:00:32–0:00:42], he lists red velvet collagen, Cafe Mocha protein powder, and unopened Berry lemonade BCAAs."
+      },
+      {
+        block: 1,
+        type: 'mcq',
+        category: 'Block 1 • Video Comprehension (0:44–0:54)',
+        prompt: "Besides the supplements, what else is on the upper kitchen shelf as 'all the food we have to our name'?",
+        options: [
+          "Hint of lime tortilla chips.",
+          "Three boxes of instant ramen noodles.",
+          "Canned tuna and microwave rice.",
+          "Cereal boxes and pancake mix."
+        ],
+        correctIndex: 0,
+        explanation: "At [0:00:44], he points to a bag of 'hint of lime' chips as basically all the food they have to their name."
+      },
+      {
+        block: 1,
+        type: 'mcq',
+        category: 'Block 1 • Video Comprehension (0:50–1:02)',
+        prompt: "How does the athlete describe the kitchen sink routine?",
+        options: [
+          "The dishes build up in the sink until one of them finally 'mans up' and washes them.",
+          "They use an automatic dishwasher every night immediately after dinner.",
+          "A campus cleaning crew washes all their dishes every morning.",
+          "They strictly use paper plates so there are never any dirty dishes."
+        ],
+        correctIndex: 0,
+        explanation: "Pointing to the oven, dishes, and sink [0:00:54], he says: 'this is where the dishes build up until one of us finally mans up and does it.'"
+      },
+      {
+        block: 1,
+        type: 'mcq',
+        category: 'Block 1 • Video Comprehension (1:01–1:12)',
+        prompt: "What is the main entertainment feature in the living room for hosting movie nights?",
+        options: [
+          "A big 65-inch TV.",
+          "A ceiling-mounted home theater projector.",
+          "A gaming setup with four curved monitors.",
+          "A ping-pong table in the center of the room."
+        ],
+        correctIndex: 0,
+        explanation: "In the living room [0:01:04–0:01:09], he says: 'this is where we host our movie nights, we got a big 65-inch TV.'"
+      },
+      {
+        block: 1,
+        type: 'mcq',
+        category: 'Block 1 • Video Comprehension (1:25–1:36)',
+        prompt: "What is the house rule regarding the world map hanging on the living room wall?",
+        options: [
+          "Anyone who enters their apartment is required to mark where they are from on the map.",
+          "Only teammates who score a goal during the season can put a pin on the map.",
+          "It marks all the away stadiums they have visited during the semester.",
+          "Visitors have to guess the capitals of countries pinned on the map."
+        ],
+        correctIndex: 0,
+        explanation: "At [0:01:28], he explains: 'it is a requirement that anyone that enters our apartment marks where they're from on the map.'"
+      },
+      {
+        block: 1,
+        type: 'mcq',
+        category: 'Block 1 • Video Comprehension (1:34–1:41)',
+        prompt: "Which laundry appliances are located right inside the apartment?",
+        options: [
+          "A washer and a dryer.",
+          "Only a washing machine, so they hang clothes on the balcony.",
+          "None—they have to walk to a laundromat across the street.",
+          "Two commercial steam irons and a folding table."
+        ],
+        correctIndex: 0,
+        explanation: "Right before entering the bedroom [0:01:36], he briefly points out the in-unit 'washer, dryer — basic, boring.'"
+      },
+      {
+        block: 1,
+        type: 'mcq',
+        category: 'Block 1 • Video Comprehension (1:41–1:52)',
+        prompt: "What is displayed on the 'Hat wall' in the roommate's room, and what is still missing?",
+        options: [
+          "A collection of caps/hats, and he is still looking for hat number 12.",
+          "Twelve signed soccer jerseys, and he is waiting for jersey number 13.",
+          "A row of college pennants, missing only their rival university.",
+          "Framed team photos from every tournament since freshman year."
+        ],
+        correctIndex: 0,
+        explanation: "Entering the room [0:01:42], he shows the 'Hat wall' and mentions he is 'still looking for hat number 12.'"
+      },
+      {
+        block: 1,
+        type: 'mcq',
+        category: 'Block 1 • Video Comprehension (1:48–1:55)',
+        prompt: "What wall game is mounted in the bedroom that the athlete jokes is 'going to put some holes in this wall'?",
+        options: [
+          "A dartboard.",
+          "A mini indoor basketball hoop.",
+          "A magnetic axe-throwing target.",
+          "A Velcro soccer target."
+        ],
+        correctIndex: 0,
+        explanation: "At [0:01:51], he points to a dartboard on the wall and jokes that it is 'going to put some holes in this wall.'"
+      },
+      {
+        block: 1,
+        type: 'mcq',
+        category: 'Block 1 • Video Comprehension (2:02–2:13)',
+        prompt: "What practical piece of equipment for wet or sweaty footwear does he call 'the essential right here'?",
+        options: [
+          "A shoe dryer.",
+          "An automatic cleat polisher.",
+          "A cedarwood shoe rack.",
+          "A UV sanitizing duffel bag."
+        ],
+        correctIndex: 0,
+        explanation: "At [0:02:08], right next to the boots/cleats, he highlights 'the essential right here: the shoe dryer.'"
+      },
+      {
+        block: 1,
+        type: 'mcq',
+        category: 'Block 1 • Video Comprehension (2:21–2:32)',
+        prompt: "Approximately how many pairs of running shoes does the athlete say he counted in Room B?",
+        options: [
+          "22 pairs of running shoes.",
+          "7 pairs of running shoes.",
+          "45 pairs of running shoes.",
+          "12 pairs of running shoes."
+        ],
+        correctIndex: 0,
+        explanation: "In Room B [0:02:29], he says: 'I think I counted the other day, I have 22 pairs [of] running shoes.'"
+      },
+      {
+        block: 1,
+        type: 'mcq',
+        category: 'Block 1 • Video Comprehension (2:32–2:38)',
+        prompt: "What workstation items are set up on the desk in Room B ('where all the magic happens')?",
+        options: [
+          "A computer and a camera setup.",
+          "A DJ turntable and studio monitors.",
+          "A drafting table and architectural blueprints.",
+          "Three gaming consoles and a steering wheel."
+        ],
+        correctIndex: 0,
+        explanation: "At [0:02:35], he shows his desk area: 'we got the computer, we got the camera setup.'"
+      },
+      {
+        block: 1,
+        type: 'mcq',
+        category: 'Block 1 • Video Comprehension (2:38–2:54)',
+        prompt: "Which sneaker models does he show in his casual shoe collection, and where did he buy his personal favorites?",
+        options: [
+          "Nike Dunks, Jordan Lows, and Air Max 97s — with his personal favorites picked up in Europe.",
+          "Adidas Sambas, Yeezy Slides, and Converse Highs — all bought at a local outlet.",
+          "New Balance 550s, Vans Old Skools, and Puma Suedes — gifted by his coach.",
+          "Nike Mercurials, Tiempo Legends, and Phantom GXs — ordered online from Brazil."
+        ],
+        correctIndex: 0,
+        explanation: "From [0:02:43] to [0:02:53], he shows Dunks, Jordan Lows, and 97s, noting that he picked up his personal favorites in Europe."
+      },
+      {
+        block: 1,
+        type: 'mcq',
+        category: 'Block 1 • Video Comprehension (2:55–3:03)',
+        prompt: "How does the athlete describe the bathroom in his room?",
+        options: [
+          "Pretty simple—there's not much more to say about it, it's just a bathroom.",
+          "Luxury spa-style with a double jacuzzi and heated marble floors.",
+          "Completely broken with water leaking all over the hallway.",
+          "Shared with twelve other players down the corridor."
+        ],
+        correctIndex: 0,
+        explanation: "At [0:02:55], he briefly shows the bathroom and says: 'pretty simple, there's not much more to say about it, it's a bathroom.'"
+      },
+      {
+        block: 1,
+        type: 'mcq',
+        category: 'Block 1 • Video Comprehension (3:06–3:14)',
+        prompt: "What kind of 'view' do they have when looking out of the dorm window?",
+        options: [
+          "The brick side of another building.",
+          "A panoramic view of the ocean and beach.",
+          "The center circle of the main soccer stadium.",
+          "A downtown skyline with skyscrapers."
+        ],
+        correctIndex: 0,
+        explanation: "Under 'Special Features' [0:03:08], he jokes about showing the view and pans to 'looking at the side of another building.'"
+      },
+      {
+        block: 1,
+        type: 'mcq',
+        category: 'Block 1 • Video Comprehension (3:14–3:20)',
+        prompt: "Why does the athlete walk the viewer out the exact same way they walked in?",
+        options: [
+          "Because the apartment has only one entrance and one exit.",
+          "Because the back staircase is flooded after a storm.",
+          "Because security guards lock the emergency doors after 6 PM.",
+          "Because his roommate is sleeping in the other hallway."
+        ],
+        correctIndex: 0,
+        explanation: "At [0:03:16], he states: 'I'm [going to] walk you out the same way I walked you in, cuz only one entrance, one exit.'"
+      },
+      {
+        block: 1,
+        type: 'mcq',
+        category: 'Block 1 • Video Comprehension (3:20–3:27)',
+        prompt: "What final detail about the dorm windows does he reveal right at the end of the tour?",
+        options: [
+          "The windows don't even open.",
+          "The windows have automatic remote-controlled blinds.",
+          "The windows are tinted dark blue for privacy.",
+          "Every window opens onto a private rooftop patio."
+        ],
+        correctIndex: 0,
+        explanation: "In the final seconds [0:03:20], he points at the window and says: 'windows don't even open.'"
+      },
+      {
+        block: 1,
+        type: 'mcq',
+        category: 'Block 1 • Grammar & Vocabulary in Context',
+        prompt: "In American English dorm life, if dirty plates and cups are accumulating in the kitchen sink just like in the video, how do you describe that naturally without using 'have'?",
+        options: [
+          "There are a lot of dirty dishes building up in the sink.",
+          "Have a lot of dirty dishes building up in the sink.",
+          "There is many dirty dishes building up in the sink.",
+          "Has a lot of dirty dishes building up in the sink."
+        ],
+        correctIndex: 0,
+        explanation: "In English, existence is expressed with 'There is' (singular/uncountable) or 'There are' (plural) — never with 'Have' alone. Since 'dirty dishes' is plural, 'There are a lot of dirty dishes...' is the natural choice."
+      }
+    ];
+
+    // Question 21: Drag & Drop into 4 Boxes (There is / There are / There isn't / There aren't)
+    const rawDragDropQuestion = {
+      block: 1,
+      type: 'dnd4',
+      category: 'Block 1 • Grammar & Logic Sorting (There is / There are / There isn\'t / There aren\'t)',
+      prompt: "Drag and drop (or tap to select and place) each item into the correct box based on what is obviously in this D1 athlete dorm and what definitely wouldn't be there:",
+      boxes: [
+        { id: 'there_is', title: 'THERE IS', subtitle: '(Singular / Uncountable — Present in the dorm)' },
+        { id: 'there_are', title: 'THERE ARE', subtitle: '(Plural — Present in the dorm)' },
+        { id: 'there_isnt', title: "THERE ISN'T", subtitle: '(Singular / Uncountable — NOT in the dorm)' },
+        { id: 'there_arent', title: "THERE AREN'T", subtitle: '(Plural — NOT in the dorm)' }
+      ],
+      items: [
+        { id: 'tv65', label: 'a big 65-inch TV in the living room', target: 'there_is' },
+        { id: 'shoedryer', label: 'a shoe dryer next to the boots', target: 'there_is' },
+        { id: 'kombucha', label: 'some kombucha in the fridge', target: 'there_is' },
+        { id: 'shoes22', label: '22 pairs of running shoes in Room B', target: 'there_are' },
+        { id: 'dishes', label: 'dirty dishes building up in the sink', target: 'there_are' },
+        { id: 'scooters', label: 'electric scooters parked by the entrance', target: 'there_are' },
+        { id: 'pool', label: 'an indoor swimming pool in the kitchen', target: 'there_isnt' },
+        { id: 'frozenfood', label: 'any frozen food inside the freezer', target: 'there_isnt' },
+        { id: 'elevator', label: 'a private elevator inside the bedroom', target: 'there_isnt' },
+        { id: 'openwindows', label: 'any windows that open for fresh air', target: 'there_arent' },
+        { id: 'farm_animals', label: 'horses or farm animals in the dorm', target: 'there_arent' },
+        { id: 'two_exits', label: 'two separate exits from the apartment', target: 'there_arent' }
+      ],
+      explanation: "<strong>Grammar & Dorm Logic Key:</strong><br>• <strong>There is</strong> (singular/uncountable present): a big 65-inch TV, a shoe dryer, some kombucha.<br>• <strong>There are</strong> (plural present): 22 pairs of running shoes, dirty dishes in the sink, electric scooters.<br>• <strong>There isn't</strong> (singular/uncountable absent): an indoor swimming pool, any frozen food in the freezer, a private elevator.<br>• <strong>There aren't</strong> (plural absent): any windows that open, horses or farm animals, two separate exits."
+    };
+
+    // Question 22 (Block 2): Multi-select Polite Expressions + Scenario 3 Live Roleplay Prompt
+    const rawBlock2Question = {
+      block: 2,
+      type: 'multiselect_roleplay',
+      category: 'Block 2 • Polite Communication & Live Roleplay Prep',
+      prompt: "Select ONLY the 6 expressions below that sound natural, respectful, and polite when talking to a roommate or Camp Counselor in the U.S. (Leave out all rude, blunt, or overly direct commands):",
+      options: [
+        { id: 'p1', text: "Excuse me, would you mind unlocking the door for me? My keycard stopped working.", isPolite: true },
+        { id: 'r1', text: "Open the door right now, my key have a problem.", isPolite: false },
+        { id: 'p2', text: "Could someone take a look at the shower? There isn't any hot water.", isPolite: true },
+        { id: 'r2', text: "Fix the shower today because I need to take a bath.", isPolite: false },
+        { id: 'p3', text: "Is there any chance we could use the shower on another floor tonight?", isPolite: true },
+        { id: 'r3', text: "Give me another room immediately, this one is terrible.", isPolite: false },
+        { id: 'p4', text: "Hey man, do you think we could keep our cleats by the door so the room doesn't smell?", isPolite: true },
+        { id: 'r4', text: "Move your smelly cleats out of my way right now.", isPolite: false },
+        { id: 'p5', text: "Would you mind using headphones after 10 PM? We have an early game tomorrow.", isPolite: true },
+        { id: 'r5', text: "Turn off your loud music, I want to sleep.", isPolite: false },
+        { id: 'p6', text: "Could I possibly get a spare keycard? I accidentally left mine inside.", isPolite: true },
+        { id: 'r6', text: "Don't ask me questions, just give me a new card.", isPolite: false }
+      ],
+      scenario3HTML: `
+        <div class="bg-amber-950/60 border-2 border-amber-400/80 rounded-2xl p-4 mt-4 shadow-lg text-left">
+          <div class="flex items-center justify-between gap-2 border-b border-amber-400/30 pb-2 mb-2.5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">
+              🎙️ Live Speaking Roleplay — Scenario 3: Dorm Crisis with the Camp Counselor
+            </span>
+            <span class="text-[10px] font-bold bg-amber-500/20 text-amber-200 border border-amber-400/50 px-2.5 py-0.5 rounded-full">
+              Keep On Screen During Roleplay
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-amber-50 leading-relaxed mb-2.5">
+            <strong>The Situation:</strong> You just finished an intense afternoon soccer training session and walked back to your dorm exhausted and sweaty. However, you are facing a triple crisis:
+          </p>
+          <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-100 mb-3">
+            <li><strong>Crisis 1 (Lockout):</strong> Your electronic <strong>keycard stopped working</strong>, and your roommate isn't in the room. You need to approach the busy <strong>Camp Counselor / Resident Assistant (RA)</strong> in the hallway politely and ask for a spare keycard.</li>
+            <li><strong>Crisis 2 (Room Inspection):</strong> Once inside, you must report <strong>3 problems</strong> clearly (using <em>There is / There are / There isn't</em> — NEVER <em>have</em>):
+              <br>1) <strong>There is no hot water</strong> in the shower;
+              <br>2) <strong>The AC is broken</strong> and <strong>the windows don't open</strong>;
+              <br>3) <strong>There are dirty dishes</strong> piling up in the sink and wet cleats blocking the entrance.
+            </li>
+            <li><strong>Crisis 3 (Negotiation):</strong> The Counselor says maintenance can only come tomorrow morning. Politely negotiate an immediate solution (using another floor's shower or switching rooms temporarily) using <em>"Would you mind..."</em>, <em>"Could we possibly..."</em>, or <em>"Is there any chance..."</em>.</li>
+          </ul>
+          <div class="bg-slate-900/80 border border-amber-500/40 rounded-xl p-2.5 text-[11px] text-amber-200">
+            <strong>Yellow Card Rules:</strong> No blunt imperatives (<em>"Give me..."</em>, <em>"Fix..."</em>) and no using <em>"Have"</em> for existence (<em>"Have a problem..."</em>).
+          </div>
+        </div>
+      `,
+      explanation: "<strong>Polite vs. Rude Breakdown:</strong><br>• American English relies heavily on softeners like <em>'Would you mind + -ing...'</em>, <em>'Could someone...'</em>, <em>'Is there any chance...'</em>, and <em>'Do you think we could...'</em>.<br>• Direct imperatives (<em>'Open...'</em>, <em>'Fix...'</em>, <em>'Give me...'</em>, <em>'Turn off...'</em>) sound aggressive or bossy in dorm and camp situations, even when you are frustrated."
+    };
+
+    // Block 3 (Q23–Q32): 10 Sentences to Rewrite & Correct
+    const rawBlock3Sentences = [
+      {
+        block: 3,
+        type: 'rewrite',
+        category: 'Block 3 • Sentence Correction (1 of 10)',
+        badSentence: "Have two beds and a small fridge in my dorm room.",
+        errorType: "Using 'Have' instead of 'There are' (Existence Error)",
+        hint: "Replace 'Have' with the plural existential structure ('There...').",
+        sampleAnswer: "There are two beds and a small fridge in my dorm room.",
+        checkFn: (ans) => /^there\s+are\s+two\s+beds\s+and\s+a\s+small\s+fridge\s+in\s+(my|the|our)\s+dorm(\s+room)?[.!]?$/i.test(ans) || (/^there\s+are\b/i.test(ans) && /two\s+beds/i.test(ans) && /fridge/i.test(ans) && !/\bhave\b/i.test(ans)),
+        explanation: "Never use <em>'Have'</em> alone to state that something exists in a place. Because <em>'two beds'</em> is plural, use <strong>There are two beds and a small fridge in my dorm room.</strong>"
+      },
+      {
+        block: 3,
+        type: 'rewrite',
+        category: 'Block 3 • Sentence Correction (2 of 10)',
+        badSentence: "Give me a new keycard right now, mine is broken.",
+        errorType: "Rude / Blunt Imperative ('Give me... right now')",
+        hint: "Use a polite modal request like 'Could I possibly get...' or 'Would you mind giving me...'.",
+        sampleAnswer: "Could I possibly get a new keycard? Mine isn't working.",
+        checkFn: (ans) => /(could|can|would|may|is there any chance)/i.test(ans) && /(keycard|key\s*card|card|key)/i.test(ans) && !/^give\s+me/i.test(ans) && ans.split(/\s+/).length >= 6,
+        explanation: "Starting with <em>'Give me... right now'</em> sounds like an order. A natural, polite version is: <strong>Could I possibly get a new keycard? Mine isn't working.</strong>"
+      },
+      {
+        block: 3,
+        type: 'rewrite',
+        category: 'Block 3 • Sentence Correction (3 of 10)',
+        badSentence: "Have a lot of dirty dishes in the sink today.",
+        errorType: "Using 'Have' instead of 'There are' (Existence Error)",
+        hint: "Start with 'There are...' because 'dirty dishes' is plural.",
+        sampleAnswer: "There are a lot of dirty dishes in the sink today.",
+        checkFn: (ans) => /^there\s+are\b/i.test(ans) && /(dirty\s+dishes|dishes)/i.test(ans) && /sink/i.test(ans) && !/\bhave\b/i.test(ans),
+        explanation: "Use <strong>There are</strong> for plural nouns in a location: <strong>There are a lot of dirty dishes in the sink today.</strong>"
+      },
+      {
+        block: 3,
+        type: 'rewrite',
+        category: 'Block 3 • Sentence Correction (4 of 10)',
+        badSentence: "Turn off your music, I want to sleep.",
+        errorType: "Rude / Blunt Imperative ('Turn off...')",
+        hint: "Use 'Would you mind turning off/down...' or 'Could you please turn down...'.",
+        sampleAnswer: "Hey man, would you mind turning down your music? I'm trying to sleep.",
+        checkFn: (ans) => /(would you mind|could you|can you|do you mind|do you think)/i.test(ans) && /(music|volume|headphones)/i.test(ans) && !/^turn\s+off/i.test(ans) && ans.split(/\s+/).length >= 6,
+        explanation: "With a roommate, soften complaints using <em>'Would you mind + -ing'</em>: <strong>Hey man, would you mind turning down your music? I'm trying to sleep.</strong>"
+      },
+      {
+        block: 3,
+        type: 'rewrite',
+        category: 'Block 3 • Sentence Correction (5 of 10)',
+        badSentence: "In our bathroom, don't have hot water.",
+        errorType: "Using 'don't have' instead of 'There isn't / There's no'",
+        hint: "Use 'There isn't any hot water...' or 'There is no hot water...'.",
+        sampleAnswer: "There isn't any hot water in our bathroom.",
+        checkFn: (ans) => /(there\s+isn't|there\s+is\s+not|there's\s+no|there\s+is\s+no)/i.test(ans) && /hot\s+water/i.test(ans) && !/\bhave\b/i.test(ans),
+        explanation: "Hot water is uncountable, so negative existence takes singular <em>There isn't</em> or <em>There's no</em>: <strong>There isn't any hot water in our bathroom.</strong>"
+      },
+      {
+        block: 3,
+        type: 'rewrite',
+        category: 'Block 3 • Sentence Correction (6 of 10)',
+        badSentence: "Move your cleats from the door, they smell bad.",
+        errorType: "Too Direct / Blunt Imperative ('Move your cleats...')",
+        hint: "Suggest a shared solution politely: 'Do you think we could keep our cleats...?' or 'Would you mind moving...?'",
+        sampleAnswer: "Do you think we could keep our cleats by the closet so the room doesn't smell?",
+        checkFn: (ans) => /(would you mind|could you|can you|do you think|could we)/i.test(ans) && /(cleats|boots|shoes)/i.test(ans) && !/^move\s+your/i.test(ans) && ans.split(/\s+/).length >= 6,
+        explanation: "Instead of commanding a roommate to move smelly gear, propose a polite suggestion: <strong>Do you think we could keep our cleats by the closet so the room doesn't smell?</strong>"
+      },
+      {
+        block: 3,
+        type: 'rewrite',
+        category: 'Block 3 • Sentence Correction (7 of 10)',
+        badSentence: "Have a shoe dryer in my roommate's closet.",
+        errorType: "Using 'Have' instead of 'There is' (Existence Error)",
+        hint: "Start with 'There is...' or 'There's...' because 'a shoe dryer' is singular.",
+        sampleAnswer: "There is a shoe dryer in my roommate's closet.",
+        checkFn: (ans) => /(^there\s+is\b|^there's\b)/i.test(ans) && /shoe\s+dryer/i.test(ans) && !/\bhave\b/i.test(ans),
+        explanation: "Because <em>'a shoe dryer'</em> is singular, use <strong>There is (There's) a shoe dryer in my roommate's closet.</strong>"
+      },
+      {
+        block: 3,
+        type: 'rewrite',
+        category: 'Block 3 • Sentence Correction (8 of 10)',
+        badSentence: "Fix the AC today because the windows don't open.",
+        errorType: "Rude / Demanding Imperative ('Fix the AC today...')",
+        hint: "Ask politely if someone can check or fix it: 'Could someone take a look at the AC today?'",
+        sampleAnswer: "Could someone take a look at the AC today? The windows don't open at all.",
+        checkFn: (ans) => /(could|can|would|is there any chance)/i.test(ans) && /\b(ac|air conditioning|air conditioner)\b/i.test(ans) && !/^fix\s+the/i.test(ans) && ans.split(/\s+/).length >= 6,
+        explanation: "Camp staff respond much better to polite requests: <strong>Could someone take a look at the AC today? The windows don't open at all.</strong>"
+      },
+      {
+        block: 3,
+        type: 'rewrite',
+        category: 'Block 3 • Sentence Correction (9 of 10)',
+        badSentence: "Have 22 pairs of running shoes on his shelf.",
+        errorType: "Using 'Have' instead of 'There are' (Existence Error)",
+        hint: "Start with 'There are...' because '22 pairs' is plural.",
+        sampleAnswer: "There are 22 pairs of running shoes on his shelf.",
+        checkFn: (ans) => /^there\s+are\b/i.test(ans) && /22\s+pairs/i.test(ans) && /shoes/i.test(ans) && !/\bhave\b/i.test(ans),
+        explanation: "Use <strong>There are</strong> for plural quantities: <strong>There are 22 pairs of running shoes on his shelf.</strong>"
+      },
+      {
+        block: 3,
+        type: 'rewrite',
+        category: 'Block 3 • Sentence Correction (10 of 10)',
+        badSentence: "Open the door for me, I forgot my key inside.",
+        errorType: "Rude / Blunt Imperative ('Open the door for me...')",
+        hint: "Use 'Excuse me, would you mind unlocking/opening the door for me?'",
+        sampleAnswer: "Excuse me, would you mind unlocking the door for me? I accidentally left my key inside.",
+        checkFn: (ans) => /(would you mind|could you|can you|do you mind)/i.test(ans) && /(door|unlock|open)/i.test(ans) && !/^open\s+the/i.test(ans) && ans.split(/\s+/).length >= 6,
+        explanation: "Add a polite opener and modal softener: <strong>Excuse me, would you mind unlocking the door for me? I accidentally left my key inside.</strong>"
+      }
+    ];
+
+    // =========================================================================
+    // STATE & RANDOMIZATION ENGINE
+    // =========================================================================
+    let questionsData = [];
+    let currentView = 'welcome';
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let checkedQuestions = {};
+    let selectedChipForTap = null;
+    let shuffledDnDPool = [];
+    let videoCollapsed = false;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildRandomizedQuiz() {
+      let prevCorrectIdx = -1;
+      let prevPrevCorrectIdx = -1;
+
+      // Randomize Block 1 MCQs avoiding consecutive identical correct letters or linear patterns
+      const randomizedBlock1MCQs = rawBlock1MCQs.map((q) => {
+        const indexedOpts = q.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.correctIndex
+        }));
+
+        let shuffledOpts = shuffleArray(indexedOpts);
+        let newCorrectIdx = shuffledOpts.findIndex(o => o.isCorrect);
+
+        let guard = 0;
+        while (
+          (newCorrectIdx === prevCorrectIdx ||
+            (prevPrevCorrectIdx !== -1 &&
+              prevCorrectIdx - prevPrevCorrectIdx === newCorrectIdx - prevCorrectIdx &&
+              Math.abs(newCorrectIdx - prevCorrectIdx) === 1)) &&
+          guard < 30
+        ) {
+          shuffledOpts = shuffleArray(indexedOpts);
+          newCorrectIdx = shuffledOpts.findIndex(o => o.isCorrect);
+          guard++;
+        }
+
+        prevPrevCorrectIdx = prevCorrectIdx;
+        prevCorrectIdx = newCorrectIdx;
+
+        return {
+          ...q,
+          options: shuffledOpts.map(o => o.text),
+          correctIndex: newCorrectIdx
+        };
+      });
+
+      // Randomize Drag & Drop items
+      const randomizedDnD = {
+        ...rawDragDropQuestion,
+        items: shuffleArray(rawDragDropQuestion.items)
+      };
+      shuffledDnDPool = shuffleArray(rawDragDropQuestion.items);
+
+      // Randomize Block 2 Multi-Select options
+      const randomizedBlock2 = {
+        ...rawBlock2Question,
+        options: shuffleArray(rawBlock2Question.options)
+      };
+
+      // Assemble all 32 questions in block order
+      questionsData = [
+        ...randomizedBlock1MCQs,
+        randomizedDnD,
+        randomizedBlock2,
+        ...rawBlock3Sentences
+      ];
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      buildRandomizedQuiz();
+      renderWelcomeScreen();
+    });
+
+    function startQuiz() {
+      buildRandomizedQuiz();
+      currentView = 'quiz';
+      currentQuestionIndex = 0;
+      userAnswers = {};
+      checkedQuestions = {};
+      selectedChipForTap = null;
+      videoCollapsed = false;
+
+      document.getElementById('top-nav-bar').classList.remove('hidden');
+      updateVideoVisibility();
+      renderQuestionMenu();
+      renderCurrentQuestion();
+    }
+
+    function goToMenu() {
+      currentView = 'welcome';
+      document.getElementById('top-nav-bar').classList.add('hidden');
+      document.getElementById('block1-video-wrapper').classList.add('hidden');
+      const vid = document.getElementById('ncaa-video');
+      if (vid) vid.pause();
+      renderWelcomeScreen();
+    }
+
+    // Show video ONLY during Block 1 (Questions 1 to 21 -> index 0 to 20)
+    function updateVideoVisibility() {
+      const videoWrapper = document.getElementById('block1-video-wrapper');
+      const vid = document.getElementById('ncaa-video');
+      if (currentView === 'quiz' && currentQuestionIndex <= 20) {
+        videoWrapper.classList.remove('hidden');
+      } else {
+        videoWrapper.classList.add('hidden');
+        if (vid) vid.pause();
+      }
+    }
+
+    function toggleVideoCollapse() {
+      const box = document.getElementById('video-player-box');
+      const btn = document.getElementById('toggle-video-btn');
+      videoCollapsed = !videoCollapsed;
+      if (videoCollapsed) {
+        box.classList.add('hidden');
+        btn.textContent = 'Show Video';
+      } else {
+        box.classList.remove('hidden');
+        btn.textContent = 'Hide Video';
+      }
+    }
+
+    // =========================================================================
+    // WELCOME SCREEN (INSTRUCTIONS + START QUIZ BUTTON)
+    // =========================================================================
+    function renderWelcomeScreen() {
+      const appContent = document.getElementById('app-content');
+      appContent.innerHTML = `
+        <div class="text-center py-2 space-y-4">
+          <div class="inline-block bg-sky-900/60 text-sky-300 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider border border-sky-500/50">
+            USA Soccer Camp Pre-Season • Lesson 2
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+            Dormitory, Roommate Rules &amp; Camp Facilities
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto leading-relaxed">
+            Welcome to your interactive training module for <strong>Lesson 2</strong>. Today's goal is to eliminate <strong>"Yellow Card" habits</strong>—using <em>have</em> instead of <em>there is / there are</em>, and sounding rude by translating Portuguese imperatives literally. Read the block instructions below and click <strong>Start quiz</strong> when ready.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto pt-1 text-left">
+            <div class="bg-slate-800/85 border border-sky-500/50 p-3.5 rounded-xl">
+              <span class="text-[10px] font-extrabold uppercase text-sky-400">Block 1 • Questions 1 to 21</span>
+              <h3 class="text-sm font-bold text-white mt-0.5">D1 Athlete Dorm Tour</h3>
+              <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                Watch the dorm tour video (<code>ncaa.mp4</code>) at the top of the screen, answer <strong>20 comprehension questions</strong>, and complete <strong>1 Drag &amp; Drop</strong> sorting <em>There is / There are / There isn't / There aren't</em>.
+              </p>
+            </div>
+
+            <div class="bg-slate-800/85 border border-amber-500/50 p-3.5 rounded-xl">
+              <span class="text-[10px] font-extrabold uppercase text-amber-400">Block 2 • Question 22</span>
+              <h3 class="text-sm font-bold text-white mt-0.5">Polite Filter &amp; Live Roleplay</h3>
+              <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                Filter out rude commands by selecting <strong>only natural, polite American expressions</strong>. Then use the <strong>Scenario 3</strong> card on screen for live spoken practice with your teacher.
+              </p>
+            </div>
+
+            <div class="bg-slate-800/85 border border-emerald-500/50 p-3.5 rounded-xl">
+              <span class="text-[10px] font-extrabold uppercase text-emerald-400">Block 3 • Questions 23 to 32</span>
+              <h3 class="text-sm font-bold text-white mt-0.5">10-Sentence Anti-Lazy Fix</h3>
+              <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                Type full, natural rewrites for <strong>10 broken sentences</strong>—fixing both <em>have &rarr; there to be</em> errors and blunt imperatives.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-3 max-w-2xl mx-auto text-xs text-slate-300">
+            <strong>Navigation Tips:</strong> Use the top menu bar at any time to jump directly to any question number across Blocks 1, 2, or 3, and use <strong>Previous</strong>, <strong>Check</strong>, and <strong>Next</strong> at the bottom of each screen.
+          </div>
+
+          <div class="pt-2">
+            <button onclick="startQuiz()" class="bg-gradient-to-r from-sky-500 to-sky-700 hover:from-sky-600 hover:to-sky-800 text-white border-2 border-white font-bold py-3 px-9 rounded-full text-sm transition shadow-xl uppercase tracking-wide">
+              Start quiz →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // TOP NAVIGATION MENU WITH BLOCK DIVISIONS (1–21 | 22 | 23–32)
+    // =========================================================================
+    function renderQuestionMenu() {
+      const navMenu = document.getElementById('question-nav-menu');
+      const blockBadge = document.getElementById('current-block-badge');
+
+      if (currentQuestionIndex <= 20) {
+        blockBadge.textContent = "Block 1 • Video & Dorm Vocabulary (Q1–Q21)";
+      } else if (currentQuestionIndex === 21) {
+        blockBadge.textContent = "Block 2 • Polite Expressions & Roleplay (Q22)";
+      } else {
+        blockBadge.textContent = "Block 3 • Anti-Lazy Sentence Rewrite (Q23–Q32)";
+      }
+
+      const blocksMeta = [
+        { label: "Block 1", start: 0, end: 20 },
+        { label: "Block 2", start: 21, end: 21 },
+        { label: "Block 3", start: 22, end: 31 }
+      ];
+
+      let menuHTML = '';
+
+      blocksMeta.forEach((b, bIdx) => {
+        menuHTML += `
+          <div class="flex items-center gap-1 bg-slate-800/80 border border-slate-700 px-2 py-1 rounded-xl shrink-0">
+            <span class="text-[10px] font-extrabold uppercase text-sky-400 mr-1">${b.label}:</span>
+        `;
+
+        for (let idx = b.start; idx <= b.end; idx++) {
+          const isAnswered = isQuestionAnswered(idx);
+          const isChecked = checkedQuestions[idx] || false;
+
+          let btnClasses = "w-6 h-6 rounded-md text-[11px] font-bold transition flex items-center justify-center border shrink-0 ";
+
+          if (idx === currentQuestionIndex) {
+            btnClasses += "bg-sky-600 text-white border-white ring-2 ring-sky-400 ";
+          } else if (isChecked) {
+            const score = checkQuestionScore(idx);
+            if (score === 1) {
+              btnClasses += "bg-emerald-900/90 text-emerald-300 border-emerald-500 ";
+            } else if (score > 0) {
+              btnClasses += "bg-amber-900/90 text-amber-200 border-amber-500 ";
+            } else {
+              btnClasses += "bg-red-900/90 text-red-300 border-red-500 ";
+            }
+          } else if (isAnswered) {
+            btnClasses += "bg-sky-900/80 text-sky-200 border-sky-400 ";
+          } else {
+            btnClasses += "bg-slate-900 text-slate-300 border-slate-600 hover:bg-slate-700 ";
+          }
+
+          menuHTML += `
+            <button onclick="jumpToQuestion(${idx})" class="${btnClasses}">
+              ${idx + 1}
+            </button>
+          `;
+        }
+
+        menuHTML += `</div>`;
+      });
+
+      navMenu.innerHTML = menuHTML;
+    }
+
+    function jumpToQuestion(idx) {
+      currentQuestionIndex = idx;
+      selectedChipForTap = null;
+      updateVideoVisibility();
+      renderQuestionMenu();
+      renderCurrentQuestion();
+      document.getElementById('app-content').scrollTop = 0;
+    }
+
+    function isQuestionAnswered(idx) {
+      const q = questionsData[idx];
+      if (q.type === 'mcq') {
+        return userAnswers[idx] !== undefined;
+      } else if (q.type === 'dnd4') {
+        return userAnswers[idx] && Object.keys(userAnswers[idx]).length === q.items.length;
+      } else if (q.type === 'multiselect_roleplay') {
+        return Array.isArray(userAnswers[idx]) && userAnswers[idx].length > 0;
+      } else if (q.type === 'rewrite') {
+        return typeof userAnswers[idx] === 'string' && userAnswers[idx].trim().length >= 5;
+      }
+      return false;
+    }
+
+    function checkQuestionScore(idx) {
+      const q = questionsData[idx];
+      if (q.type === 'mcq') {
+        return userAnswers[idx] === q.correctIndex ? 1 : 0;
+      } else if (q.type === 'dnd4') {
+        const mapping = userAnswers[idx] || {};
+        let hits = 0;
+        q.items.forEach(item => {
+          if (mapping[item.id] === item.target) hits++;
+        });
+        return hits / q.items.length;
+      } else if (q.type === 'multiselect_roleplay') {
+        const selected = userAnswers[idx] || [];
+        const politeIds = q.options.filter(o => o.isPolite).map(o => o.id);
+        let correctPicks = 0;
+        let wrongPicks = 0;
+        selected.forEach(id => {
+          if (politeIds.includes(id)) correctPicks++;
+          else wrongPicks++;
+        });
+        const raw = Math.max(0, correctPicks - wrongPicks) / politeIds.length;
+        return raw;
+      } else if (q.type === 'rewrite') {
+        const ans = (userAnswers[idx] || '').trim();
+        return q.checkFn(ans) ? 1 : 0;
+      }
+      return 0;
+    }
+
+    // =========================================================================
+    // RENDER CURRENT QUESTION (ALL 3 BLOCKS)
+    // =========================================================================
+    function renderCurrentQuestion() {
+      const q = questionsData[currentQuestionIndex];
+      const isChecked = checkedQuestions[currentQuestionIndex] || false;
+      const appContent = document.getElementById('app-content');
+      const optionLabels = ['A', 'B', 'C', 'D'];
+
+      let html = `
+        <div class="space-y-3">
+          <!-- Question Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-2">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase text-sky-400 tracking-wider">${q.category}</span>
+              <h2 class="text-sm sm:text-base font-bold text-white">Question ${currentQuestionIndex + 1} of ${questionsData.length}</h2>
+            </div>
+            <span class="text-[11px] text-slate-400 font-semibold">
+              ${currentQuestionIndex <= 20 ? 'Block 1 (1–21)' : currentQuestionIndex === 21 ? 'Block 2 (22)' : 'Block 3 (23–32)'}
+            </span>
+          </div>
+
+          <!-- Prompt -->
+          <p class="text-xs sm:text-sm font-bold text-white whitespace-pre-line pt-0.5">
+            ${q.prompt}
+          </p>
+      `;
+
+      // -----------------------------------------------------------------------
+      // TYPE 1: MULTIPLE CHOICE (Q1–Q20)
+      // -----------------------------------------------------------------------
+      if (q.type === 'mcq') {
+        const selectedOption = userAnswers[currentQuestionIndex];
+
+        html += `<div class="space-y-2.5 pt-1">`;
+        q.options.forEach((optText, optIdx) => {
+          let labelColor = "bg-slate-700 text-slate-200";
+          let cardStyle = "border-slate-700 hover:border-sky-400 bg-slate-800/75 hover:bg-slate-700/80";
+
+          if (selectedOption === optIdx) {
+            labelColor = "bg-sky-500 text-white";
+            cardStyle = "border-sky-400 bg-sky-700/60 ring-1 ring-sky-400";
+          }
+
+          if (isChecked) {
+            if (optIdx === q.correctIndex) {
+              labelColor = "bg-emerald-500 text-white";
+              cardStyle = "border-emerald-500 bg-emerald-900/80 ring-1 ring-emerald-400 font-medium";
+            } else if (selectedOption === optIdx && optIdx !== q.correctIndex) {
+              labelColor = "bg-red-500 text-white";
+              cardStyle = "border-red-500 bg-red-900/80";
+            } else {
+              cardStyle = "border-slate-700 opacity-50 bg-slate-800/50";
+            }
+          }
+
+          html += `
+            <button
+              onclick="selectOption(${optIdx})"
+              ${isChecked ? 'disabled' : ''}
+              class="w-full text-left p-3 rounded-xl border-2 transition flex items-start gap-3 shadow-sm ${cardStyle}">
+              <span class="w-6 h-6 rounded-md font-bold text-xs flex items-center justify-center shrink-0 ${labelColor}">
+                ${optionLabels[optIdx]}
+              </span>
+              <span class="text-xs sm:text-sm text-slate-100 pt-0.5 leading-snug">
+                ${optText}
+              </span>
+            </button>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      // -----------------------------------------------------------------------
+      // TYPE 2: DRAG & DROP INTO 4 BOXES (Q21)
+      // -----------------------------------------------------------------------
+      else if (q.type === 'dnd4') {
+        const currentMapping = userAnswers[currentQuestionIndex] || {};
+        const placedIds = Object.keys(currentMapping);
+        const availableItems = shuffledDnDPool.filter(item => !placedIds.includes(item.id));
+
+        html += `
+          <div class="space-y-3 pt-1">
+            <!-- Unassigned Items Pool -->
+            <div class="bg-slate-900/90 border border-sky-500/50 rounded-xl p-3">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold uppercase text-sky-300">Dorm Items Pool (Drag into a box or tap item &rarr; tap box):</span>
+                ${!isChecked && placedIds.length > 0 ? `
+                  <button onclick="resetDnD4()" class="text-[11px] text-amber-300 hover:text-amber-200 underline font-semibold">
+                    Reset all items
+                  </button>
+                ` : ''}
+              </div>
+              <div
+                ondragover="allowDrop(event)"
+                ondrop="dropToPool4(event)"
+                class="flex flex-wrap gap-2 min-h-[44px] items-center">
+                ${availableItems.length > 0 ? availableItems.map(item => `
+                  <div
+                    draggable="${!isChecked}"
+                    ondragstart="dragStart(event, '${item.id}')"
+                    onclick="handleChipTap('${item.id}')"
+                    class="draggable-word px-2.5 py-1.5 rounded-lg font-bold text-xs border-2 shadow ${selectedChipForTap === item.id ? 'bg-amber-400 text-slate-950 border-white ring-2 ring-amber-300' : 'bg-sky-600 hover:bg-sky-500 text-white border-sky-300'}">
+                    ${item.label}
+                  </div>
+                `).join('') : `<span class="text-xs text-emerald-300 italic">All 12 items have been placed! Click "Check" below to verify your categories.</span>`}
+              </div>
+            </div>
+
+            <!-- 4 Target Boxes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${q.boxes.map(box => {
+                const boxItems = q.items.filter(it => currentMapping[it.id] === box.id);
+                return `
+                  <div
+                    ondragover="allowDrop(event)"
+                    ondragleave="dragLeave(event)"
+                    ondrop="dropToBox4(event, '${box.id}')"
+                    onclick="handleBoxTap4('${box.id}')"
+                    class="drop-zone bg-slate-800/80 border-2 border-slate-600 rounded-xl p-3 flex flex-col justify-between">
+                    <div class="border-b border-slate-700 pb-1.5 mb-2">
+                      <h3 class="text-xs sm:text-sm font-extrabold text-sky-300 tracking-wide">${box.title}</h3>
+                      <p class="text-[10px] text-slate-400">${box.subtitle}</p>
+                    </div>
+                    <div class="flex flex-col gap-1.5 min-h-[56px]">
+                      ${boxItems.length > 0 ? boxItems.map(it => {
+                        let chipStyle = "bg-sky-700/90 text-white border-sky-400";
+                        if (isChecked) {
+                          chipStyle = (it.target === box.id)
+                            ? "bg-emerald-700 text-white border-emerald-300"
+                            : "bg-red-700 text-white border-red-300";
+                        }
+                        return `
+                          <div
+                            draggable="${!isChecked}"
+                            ondragstart="dragStart(event, '${it.id}')"
+                            onclick="event.stopPropagation(); ${!isChecked ? `removeItemFromBox4('${it.id}')` : ''}"
+                            class="draggable-word px-2.5 py-1.5 rounded-lg text-xs font-bold border flex items-center justify-between gap-2 ${chipStyle}">
+                            <span>${it.label}</span>
+                            ${!isChecked ? '<span class="text-[10px] opacity-80">✕</span>' : (it.target === box.id ? '<span>✓</span>' : '<span>✗</span>')}
+                          </div>
+                        `;
+                      }).join('') : `
+                        <div class="h-full flex items-center justify-center border border-dashed border-slate-600 rounded-lg p-2 text-[11px] text-slate-400 italic">
+                          Drop items here
+                        </div>
+                      `}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // TYPE 3: MULTI-SELECT POLITE EXPRESSIONS + SCENARIO 3 ROLEPLAY CARD (Q22)
+      // -----------------------------------------------------------------------
+      else if (q.type === 'multiselect_roleplay') {
+        const selectedIds = userAnswers[currentQuestionIndex] || [];
+
+        html += `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+            ${q.options.map(opt => {
+              const isSelected = selectedIds.includes(opt.id);
+              let cardStyle = "border-slate-700 bg-slate-800/75 hover:border-sky-400";
+              let badge = isSelected ? "☑" : "☐";
+              let badgeColor = isSelected ? "text-sky-300" : "text-slate-400";
+
+              if (isSelected && !isChecked) {
+                cardStyle = "border-sky-400 bg-sky-800/60 ring-1 ring-sky-400";
+              }
+
+              if (isChecked) {
+                if (opt.isPolite && isSelected) {
+                  cardStyle = "border-emerald-500 bg-emerald-900/80";
+                  badge = "✅";
+                } else if (opt.isPolite && !isSelected) {
+                  cardStyle = "border-amber-500 bg-amber-950/70";
+                  badge = "⚠️";
+                } else if (!opt.isPolite && isSelected) {
+                  cardStyle = "border-red-500 bg-red-900/80";
+                  badge = "❌";
+                } else {
+                  cardStyle = "border-slate-700 opacity-50 bg-slate-800/40";
+                  badge = "—";
+                }
+              }
+
+              return `
+                <button
+                  onclick="togglePoliteOption('${opt.id}')"
+                  ${isChecked ? 'disabled' : ''}
+                  class="w-full text-left p-3 rounded-xl border-2 transition flex items-start gap-2.5 shadow-sm ${cardStyle}">
+                  <span class="text-sm font-bold shrink-0 ${badgeColor}">${badge}</span>
+                  <span class="text-xs sm:text-sm text-slate-100 leading-snug">${opt.text}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Scenario 3 Exposed on Screen for Live Spoken Practice -->
+          ${q.scenario3HTML}
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // TYPE 4: REWRITE & CORRECT SENTENCE INPUT (Q23–Q32)
+      // -----------------------------------------------------------------------
+      else if (q.type === 'rewrite') {
+        const currentText = userAnswers[currentQuestionIndex] || '';
+        const isHit = isChecked && checkQuestionScore(currentQuestionIndex) === 1;
+
+        html += `
+          <div class="space-y-3 pt-1">
+            <!-- Broken / Rude Sentence Card -->
+            <div class="bg-red-950/50 border-l-4 border-red-500 p-3.5 rounded-r-xl">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-red-300">
+                Original Sentence (Contains Error: ${q.errorType})
+              </span>
+              <p class="text-sm sm:text-base font-bold text-white mt-1">
+                "${q.badSentence}"
+              </p>
+              <p class="text-xs text-slate-300 mt-1.5 italic">
+                💡 Hint: ${q.hint}
+              </p>
+            </div>
+
+            <!-- Typing Box -->
+            <div>
+              <label for="rewrite-input" class="block text-xs font-bold uppercase text-sky-300 mb-1.5">
+                Type your natural, corrected American English sentence below:
+              </label>
+              <input
+                type="text"
+                id="rewrite-input"
+                value="${escapeAttr(currentText)}"
+                oninput="handleRewriteInput(this.value)"
+                ${isChecked ? 'disabled' : ''}
+                placeholder="Type the complete corrected sentence here..."
+                class="w-full p-3 rounded-xl bg-slate-900 border-2 ${isChecked ? (isHit ? 'border-emerald-500 text-emerald-200' : 'border-amber-500 text-amber-100') : 'border-sky-500/70 focus:border-sky-400 text-white'} text-xs sm:text-sm font-semibold focus:outline-none shadow-inner"
+              />
+            </div>
+          </div>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // FEEDBACK PANEL AFTER CLICKING "CHECK"
+      // -----------------------------------------------------------------------
+      if (isChecked) {
+        const score = checkQuestionScore(currentQuestionIndex);
+        const isFullHit = score === 1;
+
+        let feedbackHeader = isFullHit ? 'Great Job!' : 'Review & Upgrade!';
+        let extraDetails = q.explanation;
+
+        if (q.type === 'mcq') {
+          feedbackHeader = isFullHit ? 'Correct Answer!' : 'Incorrect Answer!';
+          extraDetails = `The correct option is <strong>${optionLabels[q.correctIndex]}</strong>.<br><br>${q.explanation}`;
+        } else if (q.type === 'dnd4') {
+          const hits = Math.round(score * q.items.length);
+          feedbackHeader = `Category Result: ${hits} of ${q.items.length} items placed correctly!`;
+        } else if (q.type === 'multiselect_roleplay') {
+          const pct = Math.round(score * 100);
+          feedbackHeader = `Politeness Filter Score: ${pct}%`;
+        } else if (q.type === 'rewrite') {
+          feedbackHeader = isFullHit ? 'Natural & Accurate Rewrite!' : 'Compare With Suggested Natural Version:';
+          extraDetails = `<strong>Model Natural Answer:</strong> <span class="text-emerald-300 font-bold">"${q.sampleAnswer}"</span><br><br>${q.explanation}`;
+        }
+
+        html += `
+          <div class="mt-3 p-3.5 rounded-xl border-2 ${isFullHit ? 'bg-emerald-950/90 border-emerald-500 text-emerald-100' : 'bg-amber-950/90 border-amber-500 text-amber-100'} shadow-md">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-base">${isFullHit ? '✅' : '🔎'}</span>
+              <h3 class="font-bold text-xs sm:text-sm uppercase">${feedbackHeader}</h3>
+            </div>
+            <div class="text-xs sm:text-sm leading-relaxed border-t border-white/15 pt-2">
+              ${extraDetails}
+            </div>
+          </div>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // BOTTOM ACTION BAR: PREVIOUS | CHECK | NEXT
+      // -----------------------------------------------------------------------
+      const canVerify = !isChecked && isQuestionAnswered(currentQuestionIndex);
+
+      html += `
+        <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-700 mt-4">
+          <button
+            onclick="prevQuestion()"
+            ${currentQuestionIndex === 0 ? 'disabled' : ''}
+            class="bg-slate-700 hover:bg-slate-600 disabled:opacity-40 text-white border border-slate-500 font-bold py-2 px-4 rounded-full text-xs transition shadow">
+            ◄ Previous
+          </button>
+
+          <button
+            id="check-btn"
+            onclick="checkAnswer()"
+            ${!canVerify ? 'disabled' : ''}
+            class="bg-gradient-to-r from-sky-500 to-sky-700 hover:from-sky-600 hover:to-sky-800 disabled:opacity-40 text-white border-2 border-white font-bold py-2 px-6 rounded-full text-xs transition shadow-lg uppercase">
+            Check
+          </button>
+
+          ${currentQuestionIndex < questionsData.length - 1 ? `
+            <button
+              onclick="nextQuestion()"
+              class="bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 font-bold py-2 px-4 rounded-full text-xs transition shadow">
+              Next ►
+            </button>
+          ` : `
+            <button
+              onclick="showResultsSummary()"
+              class="bg-emerald-600 hover:bg-emerald-700 text-white border-2 border-white font-bold py-2 px-4 rounded-full text-xs transition shadow uppercase">
+              Finish
+            </button>
+          `}
+        </div>
+      `;
+
+      appContent.innerHTML = html;
+    }
+
+    function escapeAttr(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    // =========================================================================
+    // INTERACTION HANDLERS
+    // =========================================================================
+    function selectOption(optIdx) {
+      if (checkedQuestions[currentQuestionIndex]) return;
+      userAnswers[currentQuestionIndex] = optIdx;
+      renderQuestionMenu();
+      renderCurrentQuestion();
+    }
+
+    // Drag & Drop 4-Box Handlers (Q21)
+    function dragStart(ev, itemId) {
+      if (checkedQuestions[currentQuestionIndex]) return;
+      ev.dataTransfer.setData('text/plain', itemId);
+    }
+
+    function allowDrop(ev) {
+      if (checkedQuestions[currentQuestionIndex]) return;
+      ev.preventDefault();
+      if (ev.currentTarget.classList.contains('drop-zone')) {
+        ev.currentTarget.classList.add('drag-over');
+      }
+    }
+
+    function dragLeave(ev) {
+      if (ev.currentTarget.classList.contains('drop-zone')) {
+        ev.currentTarget.classList.remove('drag-over');
+      }
+    }
+
+    function dropToBox4(ev, boxId) {
+      ev.preventDefault();
+      ev.currentTarget.classList.remove('drag-over');
+      if (checkedQuestions[currentQuestionIndex]) return;
+      const itemId = ev.dataTransfer.getData('text/plain');
+      if (!itemId) return;
+      assignItemToBox4(itemId, boxId);
+    }
+
+    function dropToPool4(ev) {
+      ev.preventDefault();
+      if (checkedQuestions[currentQuestionIndex]) return;
+      const itemId = ev.dataTransfer.getData('text/plain');
+      if (!itemId) return;
+      removeItemFromBox4(itemId);
+    }
+
+    function assignItemToBox4(itemId, boxId) {
+      const mapping = { ...(userAnswers[currentQuestionIndex] || {}) };
+      mapping[itemId] = boxId;
+      userAnswers[currentQuestionIndex] = mapping;
+      selectedChipForTap = null;
+      renderQuestionMenu();
+      renderCurrentQuestion();
+    }
+
+    function handleChipTap(itemId) {
+      if (checkedQuestions[currentQuestionIndex]) return;
+      selectedChipForTap = (selectedChipForTap === itemId) ? null : itemId;
+      renderCurrentQuestion();
+    }
+
+    function handleBoxTap4(boxId) {
+      if (checkedQuestions[currentQuestionIndex]) return;
+      if (selectedChipForTap) {
+        assignItemToBox4(selectedChipForTap, boxId);
+      }
+    }
+
+    function removeItemFromBox4(itemId) {
+      if (checkedQuestions[currentQuestionIndex]) return;
+      const mapping = { ...(userAnswers[currentQuestionIndex] || {}) };
+      delete mapping[itemId];
+      userAnswers[currentQuestionIndex] = mapping;
+      selectedChipForTap = null;
+      renderQuestionMenu();
+      renderCurrentQuestion();
+    }
+
+    function resetDnD4() {
+      if (checkedQuestions[currentQuestionIndex]) return;
+      userAnswers[currentQuestionIndex] = {};
+      selectedChipForTap = null;
+      renderQuestionMenu();
+      renderCurrentQuestion();
+    }
+
+    // Block 2 Multi-Select Handler (Q22)
+    function togglePoliteOption(optId) {
+      if (checkedQuestions[currentQuestionIndex]) return;
+      const current = Array.isArray(userAnswers[currentQuestionIndex]) ? [...userAnswers[currentQuestionIndex]] : [];
+      const pos = current.indexOf(optId);
+      if (pos >= 0) current.splice(pos, 1);
+      else current.push(optId);
+      userAnswers[currentQuestionIndex] = current;
+      renderQuestionMenu();
+      renderCurrentQuestion();
+    }
+
+    // Block 3 Rewrite Input Handler (Q23–Q32)
+    function handleRewriteInput(val) {
+      if (checkedQuestions[currentQuestionIndex]) return;
+      userAnswers[currentQuestionIndex] = val;
+      const checkBtn = document.getElementById('check-btn');
+      if (checkBtn) {
+        checkBtn.disabled = !isQuestionAnswered(currentQuestionIndex);
+      }
+      renderQuestionMenu();
+    }
+
+    function checkAnswer() {
+      if (!isQuestionAnswered(currentQuestionIndex)) return;
+      checkedQuestions[currentQuestionIndex] = true;
+      selectedChipForTap = null;
+      renderQuestionMenu();
+      renderCurrentQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        jumpToQuestion(currentQuestionIndex - 1);
+      }
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < questionsData.length - 1) {
+        jumpToQuestion(currentQuestionIndex + 1);
+      }
+    }
+
+    // =========================================================================
+    // FINAL PERFORMANCE REPORT
+    // =========================================================================
+    function showResultsSummary() {
+      document.getElementById('block1-video-wrapper').classList.add('hidden');
+      const vid = document.getElementById('ncaa-video');
+      if (vid) vid.pause();
+
+      let totalPoints = 0;
+      questionsData.forEach((q, idx) => {
+        totalPoints += checkQuestionScore(idx);
+      });
+
+      const totalQuestions = questionsData.length;
+      const percentage = ((totalPoints / totalQuestions) * 100).toFixed(1);
+      const scoreOutOfTen = ((totalPoints / totalQuestions) * 10).toFixed(1);
+
+      const appContent = document.getElementById('app-content');
+      appContent.innerHTML = `
+        <div class="space-y-4 text-center py-2">
+          <div class="bg-slate-800/80 border border-sky-500/50 rounded-2xl p-3.5 shadow-sm">
+            <span class="text-[10px] font-extrabold uppercase text-sky-400 tracking-wider">USA Soccer Camp Prep • Lesson 2 Complete</span>
+            <h2 class="text-base sm:text-lg font-bold text-white mt-0.5">Performance &amp; Anti-Lazy Readiness Report</h2>
+          </div>
+
+          <div class="bg-slate-900/90 text-white rounded-2xl p-5 shadow-xl border-2 border-sky-500 flex flex-col items-center justify-center">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Overall Score</span>
+            <div class="text-3xl sm:text-4xl font-black text-sky-400 my-1">${scoreOutOfTen} <span class="text-base text-slate-400 font-normal">/ 10.0</span></div>
+            <p class="text-xs text-slate-300 font-medium">Accuracy: <strong class="text-white">${percentage}%</strong> (${totalPoints.toFixed(1)} of ${totalQuestions} points)</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-left">
+            <div class="bg-slate-800/80 border border-slate-700 p-3 rounded-xl">
+              <span class="text-[10px] font-extrabold uppercase text-sky-400">Block 1 (Q1–Q21)</span>
+              <p class="text-xs text-slate-200 mt-1">Dorm Tour Video Comprehension &amp; <em>There is / There are</em> Sorting</p>
+            </div>
+            <div class="bg-slate-800/80 border border-slate-700 p-3 rounded-xl">
+              <span class="text-[10px] font-extrabold uppercase text-amber-400">Block 2 (Q22)</span>
+              <p class="text-xs text-slate-200 mt-1">Polite Expressions Filter &amp; Scenario 3 Counselor Roleplay</p>
+            </div>
+            <div class="bg-slate-800/80 border border-slate-700 p-3 rounded-xl">
+              <span class="text-[10px] font-extrabold uppercase text-emerald-400">Block 3 (Q23–Q32)</span>
+              <p class="text-xs text-slate-200 mt-1">10-Sentence Anti-Lazy Rewrite &amp; Correction Drill</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-3 border-t border-slate-700">
+            <button onclick="startQuiz()" class="w-full sm:w-auto bg-gradient-to-r from-sky-500 to-sky-700 hover:from-sky-600 hover:to-sky-800 text-white border-2 border-white font-bold py-2.5 px-6 rounded-full text-xs transition shadow">
+              🔄 Restart Quiz (New Random Order)
+            </button>
+            <button onclick="goToMenu()" class="w-full sm:w-auto bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 font-bold py-2.5 px-6 rounded-full text-xs transition shadow">
+              🏠 Back to Instructions
+            </button>
+          </div>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
